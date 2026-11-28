@@ -17,10 +17,12 @@ import main.geradores.GeradorSerras;
 import main.gerenciadores.GerenciadorFome;
 import main.gerenciadores.GerenciadorMonstros;
 import main.gerenciadores.GerenciadorSerras;
+import main.gerenciadores.GerenciadorTempoSobrevivencia;
 import main.jogadores.Jogador;
 import main.mapas.Mapa;
 import main.regras.Consumo;
 import main.regras.Fome;
+import main.regras.TempoSobrevivencia;
 
 public class Game {
     private final GameLoop game_loop;
@@ -34,11 +36,13 @@ public class Game {
     private final GerenciadorSerras gerenciador_serras;
     private final GerenciadorMonstros gerenciador_monstros;
     private final GerenciadorFome gerenciador_fome;
+    private final GerenciadorTempoSobrevivencia gerenciador_tempo_sobrevivencia;
 
     private final Mapa mapa;
     private final Jogador jogador;
     private final Consumo consumo;
     private final Fome fome;
+    private final TempoSobrevivencia tempo_sobrevivencia;
     private final InputTeclado input_teclado;
 
     private final List<Desenhavel> lista_elementos_desenhaveis;
@@ -55,6 +59,7 @@ public class Game {
 
         this.consumo = new Consumo();
         this.fome = new Fome();
+        this.tempo_sobrevivencia = new TempoSobrevivencia();
 
         this.input_teclado = new InputTeclado(jogador);
 
@@ -67,6 +72,7 @@ public class Game {
         this.gerenciador_serras = new GerenciadorSerras(this.gerador_serras, this.jogador, this.mapa);
         this.gerenciador_monstros = new GerenciadorMonstros(this.gerador_monstros, this.jogador, this.mapa, this.consumo, this.fome);
         this.gerenciador_fome = new GerenciadorFome(this.fome, this.jogador);
+        this.gerenciador_tempo_sobrevivencia = new GerenciadorTempoSobrevivencia(this.tempo_sobrevivencia, this.jogador);
 
         adicionarDesenhaveis(this.gerenciador_monstros.getListaEntidades());
         adicionarDesenhaveis(this.gerenciador_serras.getListaEntidades());
@@ -90,6 +96,7 @@ public class Game {
         this.gerenciador_monstros.gerenciar();
         this.gerenciador_serras.gerenciar();
         this.gerenciador_fome.gerenciar();
+        this.gerenciador_tempo_sobrevivencia.gerenciar();
     }
 
     private void atualizarPainel() {
@@ -152,6 +159,10 @@ public class Game {
 
     public InputTeclado getInputTeclado() {
         return this.input_teclado;
+    }
+
+    public double getTempoVivo() {
+        return (double) this.tempo_sobrevivencia.getTempoVivoSegundos();
     }
 
     public void setPainel(PainelJogo painel) {

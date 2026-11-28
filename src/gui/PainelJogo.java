@@ -15,6 +15,7 @@ import main.Game;
 
 public class PainelJogo extends JPanel {
     private static final Font FONTE_DEBUG = new Font("Arial", Font.PLAIN, 32);
+    private static final Font FONTE_HUD = new Font("Arial", Font.BOLD, 28);
     
     private final Game game;
     private final boolean debug;
@@ -41,14 +42,28 @@ public class PainelJogo extends JPanel {
 
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, Configuracoes.LARGURA_JANELA, Configuracoes.ALTURA_JANELA);
-        
+
+        game.desenharElementos(g2d);
+
+        desenharDebug(g2d);
+        desenharHud(g2d);
+
+        Toolkit.getDefaultToolkit().sync();
+    }
+
+    private void desenharHud(Graphics2D g2d) {
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(FONTE_HUD);
+
+        String string_tempo_sobrevivencia = String.format("Tempo: %.2fs", this.game.getTempoVivo());
+        g2d.drawString(string_tempo_sobrevivencia, 50, 50);
+    }
+
+    private void desenharDebug(Graphics2D g2d) {
         if (this.debug) {
             g2d.setColor(Color.BLACK);
             g2d.setFont(FONTE_DEBUG);
             g2d.drawString(String.format("SPEED = %.2f", 4.04), 50, 50);
         }
-
-        game.desenharElementos(g2d);
-        Toolkit.getDefaultToolkit().sync();
     }
 }

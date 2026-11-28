@@ -1,10 +1,8 @@
 package main.gerenciadores;
 
-import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
-import interfaces.Desenhavel;
 import main.geradores.Gerador;
 import main.jogadores.Jogador;
 import main.mapas.Mapa;
