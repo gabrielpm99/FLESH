@@ -1,19 +1,30 @@
-package main.jogador;
+package main.jogadores;
 
-import main.entidade.Entidade;
-import main.mapa.Mapa;
+import main.entidades.Entidade;
+import main.mapas.Mapa;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 
 public abstract class Jogador extends Entidade {
-    private volatile boolean movimentando_cima = false;
-    private volatile boolean movimentando_baixo = false;
-    private volatile boolean movimentando_esquerda = false;
-    private volatile boolean movimentando_direita = false;
+    private volatile boolean movimentou_primeira_vez;
 
-    public Jogador(int largura, int altura, int velocidade, int coord_x_inicial, int coord_y_inicial) {
-        super(largura, altura, velocidade, coord_x_inicial, coord_y_inicial);
+    private volatile boolean esta_vivo;
+
+    private volatile boolean movimentando_cima;
+    private volatile boolean movimentando_baixo;
+    private volatile boolean movimentando_esquerda;
+    private volatile boolean movimentando_direita;
+
+    public Jogador(int largura, int altura, int velocidade) {
+        super(largura, altura, velocidade);
+
+        this.esta_vivo = true;
+
+        this.movimentando_cima = false;
+        this.movimentando_baixo = false;
+        this.movimentando_esquerda = false;
+        this.movimentando_direita = false;
     }
 
 
@@ -23,8 +34,8 @@ public abstract class Jogador extends Entidade {
             throw new IllegalArgumentException("A instância de mapa não pode ser nula");
         }
 
-        boolean movimentando_vertical = (this.movimentando_cima || this.movimentando_baixo);
-        boolean movimentando_horizontal = (this.movimentando_esquerda || this.movimentando_direita);
+        boolean movimentando_vertical = (this.movimentando_cima != this.movimentando_baixo);
+        boolean movimentando_horizontal = (this.movimentando_esquerda != this.movimentando_direita);
 
         int passo_movimento = this.velocidade;
         if(movimentando_vertical && movimentando_horizontal) {
@@ -62,8 +73,23 @@ public abstract class Jogador extends Entidade {
                 this.coord_x = ((mapa.getCoordX() + mapa.getLargura()) - this.largura);
             }
         }
+
+
+        if(!(this.movimentou_primeira_vez) && (movimentando_horizontal || movimentando_vertical)) {
+            this.movimentou_primeira_vez = true;
+        }
     }
 
+    public void inicializar(Mapa mapa) {
+        this.coord_x = (mapa.getCoordX() + ((mapa.getLargura() - this.largura) / 2));
+        this.coord_y = (mapa.getCoordY() + ((mapa.getAltura() - this.altura) / 2));
+
+        this.movimentou_primeira_vez = false;
+    }
+
+    public void morrer() {
+        this.esta_vivo = false;
+    }
 
     public void moverParaCima(boolean pode_mover) {
         this.movimentando_cima = pode_mover;
@@ -81,6 +107,13 @@ public abstract class Jogador extends Entidade {
         this.movimentando_direita = pode_mover;
     }
 
+    public boolean getEstaVivo() {
+        return this.esta_vivo;
+    }
+
+    public boolean getMovimentouPrimeiraVez() {
+        return this.movimentou_primeira_vez;
+    }
 
     @Override
     public void desenhar(Graphics2D g2d) {

@@ -4,9 +4,9 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.Random;
 
-import main.entidade.Entidade;
-import main.jogador.Jogador;
-import main.mapa.Mapa;
+import main.entidades.Entidade;
+import main.jogadores.Jogador;
+import main.mapas.Mapa;
 
 public abstract class Monstro extends Entidade {
     private final Random randomico;
@@ -24,8 +24,8 @@ public abstract class Monstro extends Entidade {
 
     private int chance_troca_direcao;
     
-    public Monstro(int largura, int altura, int velocidade, int coord_x_inicial, int coord_y_inicial, int distancia_fuga, int chance_troca_direcao) {
-        super(largura, altura, velocidade, coord_x_inicial, coord_y_inicial);
+    public Monstro(int largura, int altura, int velocidade, int distancia_fuga, int chance_troca_direcao) {
+        super(largura, altura, velocidade);
         
         if(distancia_fuga <= 0) {
             throw new IllegalArgumentException("A distância de fuga não pode ser menor ou igual a 0");
@@ -79,6 +79,13 @@ public abstract class Monstro extends Entidade {
         }
     }
 
+    public void inicializar(int coord_x_mapa, int coord_y_mapa, int largura_mapa, int altura_mapa) {
+        this.coord_x = (coord_x_mapa + this.randomico.nextInt(largura_mapa - this.largura));
+        this.coord_y = (coord_y_mapa + this.randomico.nextInt(altura_mapa - this.altura));
+
+        this.esta_vivo = true;
+        this.resetTempoRespawnDecorridoNanos();
+    }
 
     private void sortearDirecao() {
         this.direcao_eixo_x = this.randomico.nextInt(3) - 1;
@@ -133,6 +140,7 @@ public abstract class Monstro extends Entidade {
         this.tempo_respawn_decorrido_nanos = 0;
     }
 
+    public abstract int getTempoRespawnMs();
 
     public boolean getEstaVivo() {
         return this.esta_vivo;
@@ -140,14 +148,6 @@ public abstract class Monstro extends Entidade {
 
     public void morrer() {
         this.esta_vivo = false;
-    }
-
-    public void nascer(int coord_x_nova, int coord_y_nova) {
-        this.esta_vivo = true;
-        this.resetTempoRespawnDecorridoNanos();
-
-        this.coord_x = coord_x_nova;
-        this.coord_y = coord_y_nova;
     }
 
 

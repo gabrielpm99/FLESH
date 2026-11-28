@@ -1,12 +1,11 @@
-package main.entidade;
+package main.entidades;
 
 import java.awt.Shape;
 import java.awt.geom.Ellipse2D;
 
-import main.mapa.Mapa;
-
 import interfaces.Colidivel;
 import interfaces.Desenhavel;
+import main.mapas.Mapa;
 
 public abstract class Entidade implements Colidivel, Desenhavel {
     protected final int largura;
@@ -17,7 +16,7 @@ public abstract class Entidade implements Colidivel, Desenhavel {
     protected int velocidade;
 
 
-    public Entidade(int largura, int altura, int velocidade, int coord_x_inicial, int coord_y_inicial) {
+    public Entidade(int largura, int altura, int velocidade) {
         if(largura <= 0 || altura <= 0) {
             throw new IllegalArgumentException("A largura e altura devem ser positivas");
         }
@@ -25,12 +24,15 @@ public abstract class Entidade implements Colidivel, Desenhavel {
         this.largura = largura;
         this.altura = altura;
         this.velocidade = velocidade;
-        this.coord_x = coord_x_inicial;
-        this.coord_y = coord_y_inicial;
     }
 
 
     public abstract void movimentar(Mapa mapa);
+
+    public void inicializar(int coord_x_inicial, int coord_y_inicial) {
+        this.coord_x = coord_x_inicial;
+        this.coord_y = coord_y_inicial;
+    }
 
     @Override
     public Shape getArea() {

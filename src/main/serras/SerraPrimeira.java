@@ -10,8 +10,8 @@ public class SerraPrimeira extends Serra {
     public static final int VELOCIDADE_SERRA = 3;
 
     
-    public SerraPrimeira(int coord_x_inicial, int coord_y_inicial, int direcao_inicial) {
-        super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_SERRA, coord_x_inicial, coord_y_inicial, direcao_inicial);
+    public SerraPrimeira() {
+        super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_SERRA);
     }
 
     @Override

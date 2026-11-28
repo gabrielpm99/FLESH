@@ -1,4 +1,4 @@
-package main.mapa;
+package main.mapas;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -6,30 +6,28 @@ import java.awt.Rectangle;
 
 import interfaces.Colidivel;
 import interfaces.Desenhavel;
-import main.entidade.Entidade;
+import main.entidades.Entidade;
 
 public abstract class Mapa implements Colidivel, Desenhavel {
     private final int largura;
     private final int altura;
 
-    private final int coord_x;
-    private final int coord_y;
+    private int coord_x;
+    private int coord_y;
 
-    public Mapa(int largura, int altura, int largura_janela, int altura_janela) {
+    public Mapa(int largura, int altura) {
         if(largura <= 0 || altura <= 0) {
             throw new IllegalArgumentException("A largura e altura do mapa devem ser valores positivos");
-        }
-        if(largura > largura_janela || altura > altura_janela) {
-            throw new IllegalArgumentException("O tamanho do mapa deve ser menor do que o tamanho da janela");
         }
 
         this.largura = largura;
         this.altura = altura;
-
-        this.coord_x = (largura_janela - largura) / 2;
-        this.coord_y = (altura_janela - altura) / 2;
     }
 
+    public void inicializar(int largura_janela, int altura_janela) {
+        this.coord_x = (largura_janela - this.largura) / 2;
+        this.coord_y = (altura_janela - this.altura) / 2;
+    }
 
     @Override
     public boolean checarColisaoRetangulo(Entidade entidade) {

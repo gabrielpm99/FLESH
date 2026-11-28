@@ -3,7 +3,7 @@ package interfaces;
 import java.awt.Rectangle;
 import java.awt.Shape;
 
-import main.entidade.Entidade;
+import main.entidades.Entidade;
 
 public interface Colidivel {
     Shape getArea();

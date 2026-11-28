@@ -2,7 +2,8 @@ package input;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import main.jogador.Jogador;
+
+import main.jogadores.Jogador;
 
 public class InputTeclado implements KeyListener {
     private final Jogador jogador;

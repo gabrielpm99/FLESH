@@ -17,6 +17,10 @@ public class Fome {
         return this.tempo_fome_decorrido_nanos;
     }
 
+    public int getTempoMorteFomeMs() {
+        return TEMPO_MORTE_FOME_MS;
+    }
+
     public void addTempoFomeDecorridoNanos(long nanos_decorridos) {
         this.tempo_fome_decorrido_nanos += nanos_decorridos;
     }

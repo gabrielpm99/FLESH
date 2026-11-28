@@ -5,7 +5,7 @@ import java.util.Random;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-import main.mapa.Mapa;
+import main.mapas.Mapa;
 
 public class SerraTerceira extends Serra {
     public static final int DIAMETRO_SERRA = 72;
@@ -18,8 +18,8 @@ public class SerraTerceira extends Serra {
     private final Random randomico_vel;
     private int velocidade = VELOCIDADE_MIN_SERRA;
     
-    public SerraTerceira(int coord_x_inicial, int coord_y_inicial, int direcao_inicial) {
-        super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_MIN_SERRA, coord_x_inicial, coord_y_inicial, direcao_inicial);
+    public SerraTerceira() {
+        super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_MIN_SERRA);
         this.randomico_vel = new Random();
     }
 

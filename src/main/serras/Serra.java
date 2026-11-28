@@ -2,20 +2,22 @@ package main.serras;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.Random;
 
-import main.entidade.Entidade;
-import main.mapa.Mapa;
+import main.entidades.Entidade;
+import main.mapas.Mapa;
 
 public abstract class Serra extends Entidade {
-    protected  int direcao_eixo_x;
-    protected  int direcao_eixo_y;
+    protected final Random randomico;
+
+    protected int direcao_eixo_x;
+    protected int direcao_eixo_y;
 
 
-    public Serra(int largura, int altura, int velocidade, int coord_x_inicial, int coord_y_inicial, int direcao_inicial) {
-        super(largura, altura, velocidade, coord_x_inicial, coord_y_inicial);
+    public Serra(int largura, int altura, int velocidade) {
+        super(largura, altura, velocidade);
 
-        this.direcao_eixo_x = direcao_inicial;
-        this.direcao_eixo_y = direcao_inicial;
+        this.randomico = new Random();
     }
 
 
@@ -36,6 +38,19 @@ public abstract class Serra extends Entidade {
             this.direcao_eixo_y *= -1;
             this.coord_y += (this.velocidade * this.direcao_eixo_y);
         }
+    }
+
+    public void inicializar(int coord_x_mapa, int coord_y_mapa, int largura_mapa, int altura_mapa) {
+        this.coord_y = ((coord_y_mapa + 1) + (this.randomico.nextInt((altura_mapa - this.altura) - 1)));
+
+        if(this.randomico.nextBoolean()) {
+            this.coord_x = coord_x_mapa;
+        } else {
+            this.coord_x = ((coord_x_mapa + largura_mapa) - this.largura);
+        }
+
+        this.direcao_eixo_x = this.randomico.nextBoolean() ? 1 : -1;
+        this.direcao_eixo_y = this.randomico.nextBoolean() ? 1 : -1;
     }
 
     @Override

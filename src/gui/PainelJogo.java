@@ -1,6 +1,8 @@
 package gui;
 
 import config.Argumentos;
+import config.Configuracoes;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -12,9 +14,10 @@ import javax.swing.JPanel;
 import main.Game;
 
 public class PainelJogo extends JPanel {
+    private static final Font FONTE_DEBUG = new Font("Arial", Font.PLAIN, 32);
+    
     private final Game game;
     private final boolean debug;
-    private final Font fonteDebug = new Font("Arial", Font.PLAIN, 32);
 
     public PainelJogo(Game game) {
         if(game == null) {
@@ -27,7 +30,7 @@ public class PainelJogo extends JPanel {
         addKeyListener(game.getInputTeclado());
         setFocusable(true);
 
-        setPreferredSize(new Dimension(Game.LARGURA_JANELA, Game.ALTURA_JANELA));
+        setPreferredSize(new Dimension(Configuracoes.LARGURA_JANELA, Configuracoes.ALTURA_JANELA));
     }
 
     @Override
@@ -37,12 +40,12 @@ public class PainelJogo extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
 
         g2d.setColor(Color.WHITE);
-        g2d.fillRect(0, 0, Game.LARGURA_JANELA, Game.ALTURA_JANELA);
+        g2d.fillRect(0, 0, Configuracoes.LARGURA_JANELA, Configuracoes.ALTURA_JANELA);
         
         if (this.debug) {
             g2d.setColor(Color.BLACK);
-            g2d.setFont(this.fonteDebug);
-            g2d.drawString(String.format("SPEED = %.2f", game.getPxPortick()), 50, 50);
+            g2d.setFont(FONTE_DEBUG);
+            g2d.drawString(String.format("SPEED = %.2f", 4.04), 50, 50);
         }
 
         game.desenharElementos(g2d);
