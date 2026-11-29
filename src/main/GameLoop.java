@@ -2,6 +2,10 @@ package main;
 
 import config.Configuracoes;
 
+/**
+ * Controla o ciclo principal de execução do jogo em uma thread dedicada,
+ * gerenciando o intervalo fixo de atualização de lógica (ticks) e a renderização.
+ */
 public class GameLoop {
     private final Runnable atualizar_estados_jogo;
     private final Runnable atualizar_painel;
@@ -9,6 +13,13 @@ public class GameLoop {
     private volatile boolean jogo_rodando;
     private Thread thread_jogo;
 
+    /**
+     * Constrói o controlador do loop do jogo com as rotinas de atualização e renderização.
+     *
+     * @param atualizar_estados_jogo rotina executada a cada tick para atualizar a lógica da partida
+     * @param atualizar_painel rotina executada para solicitar a repintura da interface gráfica
+     * @throws IllegalArgumentException se {@code atualizar_estados_jogo} ou {@code atualizar_painel} forem nulos
+     */
     public GameLoop(Runnable atualizar_estados_jogo, Runnable atualizar_painel) {
         if(atualizar_estados_jogo == null) {
             throw new IllegalArgumentException("A função atualizarEstadosJogo não pode ser nula");
@@ -23,6 +34,10 @@ public class GameLoop {
         this.jogo_rodando = false;
     }
 
+    /**
+     * Executa o laço contínuo de temporização baseado em {@link Configuracoes#NANOS_POR_TICK},
+     * acumulando ticks decorridos e sincronizando a taxa de quadros.
+     */
     private void executarLoop() {
         long ultimo_tempo_nanos = System.nanoTime();
         double ticks_decorridos = 0;
@@ -56,6 +71,9 @@ public class GameLoop {
         }
     }
 
+    /**
+     * Inicia a thread de execução do loop caso ela ainda não esteja ativa.
+     */
     public void iniciar() {
         if (this.jogo_rodando) {
             return;
@@ -66,10 +84,18 @@ public class GameLoop {
         this.thread_jogo.start();
     }
 
+    /**
+     * Sinaliza a interrupção do loop principal do jogo.
+     */
     public void parar() {
         this.jogo_rodando = false;
     }
 
+    /**
+     * Indica se o loop do jogo está atualmente em execução.
+     *
+     * @return {@code true} se o loop estiver ativo; {@code false} caso contrário
+     */
     public boolean getJogoRodando() {
         return this.jogo_rodando;
     }

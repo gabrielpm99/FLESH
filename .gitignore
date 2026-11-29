@@ -1,6 +1,7 @@
 *.class
 /out
 /bin
+/doc
 
 # arquivos cache
 .DS_Store

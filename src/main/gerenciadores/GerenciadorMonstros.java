@@ -9,10 +9,24 @@ import main.monstros.Monstro;
 import main.regras.Consumo;
 import main.regras.Fome;
 
+/**
+ * Gerenciador especializado nos monstros do jogo, coordenando fuga, movimentação,
+ * consumo pelo jogador e reaparecimento (respawn).
+ */
 public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
     private final Consumo consumo;
     private final Fome fome;
 
+    /**
+     * Constrói o gerenciador de monstros e gera a população inicial no mapa.
+     *
+     * @param gerador gerador responsável pela criação e posicionamento dos monstros
+     * @param jogador instância do jogador que persegue e consome os monstros
+     * @param mapa mapa onde os monstros se deslocam
+     * @param consumo controlador de contagem de monstros consumidos
+     * @param fome controlador de fome saciada ao consumir um monstro
+     * @throws IllegalArgumentException se {@code consumo} ou {@code fome} forem nulos
+     */
     public GerenciadorMonstros(Gerador<Monstro, MonstroEnum> gerador, Jogador jogador, Mapa mapa, Consumo consumo, Fome fome) {
         super(gerador, jogador, mapa);
 
@@ -29,12 +43,20 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
         this.lista_entidades.addAll(this.gerador.gerar());
     }
 
+    /**
+     * Executa a atualização dos monstros ativos e processa o temporizador
+     * de reaparecimento dos monstros abatidos.
+     */
     @Override
     public void gerenciar() {
         this.atualizar();
         this.respawnar();
     }
 
+    /**
+     * Atualiza o comportamento de fuga, movimentação e detecção de consumo
+     * para cada monstro vivo no mapa.
+     */
     @Override
     protected void atualizar() {
         for(Monstro monstro : this.lista_entidades) {
@@ -53,6 +75,10 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
         }
     }
 
+    /**
+     * Incrementa o tempo de espera dos monstros mortos e os reposiciona no mapa
+     * ao atingir o tempo necessário de reaparecimento.
+     */
     private void respawnar() {
         for(Monstro monstro : this.lista_entidades) {
             if(monstro.getEstaVivo()) {

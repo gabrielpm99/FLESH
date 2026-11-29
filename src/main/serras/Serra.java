@@ -7,6 +7,11 @@ import java.util.Random;
 import main.entidades.Entidade;
 import main.mapas.Mapa;
 
+/**
+ * Classe abstrata base para as serras obstáculo do jogo, definindo movimentação
+ * diagonal com ricochete nas bordas do mapa, posicionamento inicial nas laterais
+ * e renderização padrão.
+ */
 public abstract class Serra extends Entidade {
     protected final Random randomico;
 
@@ -14,6 +19,13 @@ public abstract class Serra extends Entidade {
     protected int direcao_eixo_y;
 
 
+    /**
+     * Constrói uma serra com as dimensões e velocidade especificadas.
+     *
+     * @param largura largura da serra em pixels
+     * @param altura altura da serra em pixels
+     * @param velocidade velocidade de deslocamento em pixels por tick
+     */
     public Serra(int largura, int altura, int velocidade) {
         super(largura, altura, velocidade);
 
@@ -21,6 +33,13 @@ public abstract class Serra extends Entidade {
     }
 
 
+    /**
+     * Movimenta a serra nos eixos X e Y, invertendo a direção do respectivo eixo
+     * sempre que houver colisão com os limites do mapa.
+     *
+     * @param mapa mapa que delimita a área de movimentação da serra
+     * @throws IllegalArgumentException se {@code mapa} for nulo
+     */
     @Override
     public void movimentar(Mapa mapa) {
         if(mapa == null) {
@@ -40,6 +59,15 @@ public abstract class Serra extends Entidade {
         }
     }
 
+    /**
+     * Inicializa a serra em uma das bordas verticais (esquerda ou direita) do mapa,
+     * em altura aleatória e com direções iniciais sorteadas nos eixos X e Y.
+     *
+     * @param coord_x_mapa coordenada X inicial da área útil do mapa
+     * @param coord_y_mapa coordenada Y inicial da área útil do mapa
+     * @param largura_mapa largura total da área útil do mapa em pixels
+     * @param altura_mapa altura total da área útil do mapa em pixels
+     */
     public void inicializar(int coord_x_mapa, int coord_y_mapa, int largura_mapa, int altura_mapa) {
         this.coord_y = ((coord_y_mapa + 1) + (this.randomico.nextInt((altura_mapa - this.altura) - 1)));
 
@@ -53,6 +81,12 @@ public abstract class Serra extends Entidade {
         this.direcao_eixo_y = this.randomico.nextBoolean() ? 1 : -1;
     }
 
+    /**
+     * Desenha a representação circular padrão da serra no contexto gráfico fornecido.
+     *
+     * @param g2d contexto gráfico 2D utilizado para renderização
+     * @throws IllegalArgumentException se {@code g2d} for nulo
+     */
     @Override
     public void desenhar(Graphics2D g2d) {
         if(g2d == null) {

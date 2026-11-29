@@ -24,6 +24,10 @@ import main.regras.Consumo;
 import main.regras.Fome;
 import main.regras.TempoSobrevivencia;
 
+/**
+ * Classe central orquestradora do jogo FLESH, responsável por instanciar e coordenar
+ * entidades, geradores, gerenciadores, regras de partida, renderização e controle de estado.
+ */
 public class Game {
     private final GameLoop game_loop;
 
@@ -50,6 +54,10 @@ public class Game {
 
     private volatile boolean pausado;
 
+    /**
+     * Constrói e inicializa todos os componentes da partida, incluindo mapa, jogador,
+     * regras de negócio, geradores, gerenciadores, lista de desenháveis e o loop principal.
+     */
     public Game() {
         this.trava_estado = new Object();
         this.pausado = false;
@@ -91,6 +99,10 @@ public class Game {
         this.game_loop = new GameLoop(this::atualizarEstadosJogo, this::atualizarPainel);
     }
 
+    /**
+     * Atualiza a lógica do jogador, dos gerenciadores de entidades e das regras de fome
+     * e sobrevivência a cada tick, respeitando o estado de pausa e vida do jogador.
+     */
     private void atualizarEstadosJogo() {
         synchronized(this.trava_estado) {
             if(this.pausado || !this.jogador.getEstaVivo()) {
@@ -110,6 +122,9 @@ public class Game {
         }
     }
 
+    /**
+     * Solicita a repintura do painel gráfico associado caso ele esteja definido.
+     */
     private void atualizarPainel() {
         if(painel == null) {
             return;
@@ -118,6 +133,12 @@ public class Game {
         painel.repaint();
     }
 
+    /**
+     * Registra um ou mais elementos na lista sincronizada de objetos desenháveis.
+     *
+     * @param elementos elementos que implementam {@link Desenhavel} a serem renderizados
+     * @throws IllegalArgumentException se o array {@code elementos} for nulo
+     */
     private void adicionarDesenhaveis(Desenhavel... elementos) {
         if(elementos == null) {
             throw new IllegalArgumentException("Os elementos desenháveis não podem ser nulos");
@@ -130,6 +151,12 @@ public class Game {
         }
     }
 
+    /**
+     * Registra uma coleção de elementos na lista sincronizada de objetos desenháveis.
+     *
+     * @param elementos lista de elementos que implementam {@link Desenhavel}
+     * @throws IllegalArgumentException se a lista {@code elementos} for nula
+     */
     private void adicionarDesenhaveis(List<? extends Desenhavel> elementos) {
         if(elementos == null) {
             throw new IllegalArgumentException("A lista elementos desenháveis não pode ser nula");
@@ -140,6 +167,12 @@ public class Game {
         }
     }
     
+    /**
+     * Renderiza em ordem todos os elementos desenháveis registrados utilizando o contexto gráfico fornecido.
+     *
+     * @param g2d contexto gráfico 2D onde os elementos serão desenhados
+     * @throws IllegalArgumentException se {@code g2d} for nulo
+     */
     public void desenharElementos(Graphics2D g2d) {
         if(g2d == null) {
             throw new IllegalArgumentException("A instância de g2d (gui) não pode ser nula");
@@ -154,14 +187,24 @@ public class Game {
         }
     }
 
+    /**
+     * Inicia a execução do loop principal do jogo.
+     */
     public void iniciar() {
         this.game_loop.iniciar();
     }
 
+    /**
+     * Encerra a execução do loop principal do jogo.
+     */
     public void parar() {
         this.game_loop.parar();
     }
 
+    /**
+     * Alterna o estado de pausa da partida enquanto o jogador estiver vivo,
+     * limpando os comandos de movimentação ativos ao pausar.
+     */
     public void alternarPausa() {
         synchronized(this.trava_estado) {
             if(!this.jogador.getEstaVivo()) {
@@ -175,6 +218,10 @@ public class Game {
         }
     }
 
+    /**
+     * Reinicia a partida para o estado inicial, reposicionando jogador, monstros e serras
+     * e zerando os contadores de consumo, fome e tempo de sobrevivência.
+     */
     public void resetar() {
         synchronized(this.trava_estado) {
             this.pausado = false;
@@ -187,36 +234,77 @@ public class Game {
         }
     }
 
+    /**
+     * Indica se o jogo está atualmente pausado.
+     *
+     * @return {@code true} se a partida estiver pausada; {@code false} caso contrário
+     */
     public boolean getPausado() {
         return this.pausado;
     }
 
+    /**
+     * Retorna a instância do mapa ativo na partida.
+     *
+     * @return mapa atual do jogo
+     */
     public Mapa getMapa() {
         return this.mapa;
     }
 
+    /**
+     * Retorna a instância do jogador controlado na partida.
+     *
+     * @return jogador atual do jogo
+     */
     public Jogador getJogador() {
         return this.jogador;
     }
 
+    /**
+     * Retorna o controlador de entrada de teclado associado ao jogo.
+     *
+     * @return instância de {@link InputTeclado}
+     */
     public InputTeclado getInputTeclado() {
         return this.input_teclado;
     }
 
+    /**
+     * Retorna o tempo acumulado de sobrevivência do jogador na partida atual em segundos.
+     *
+     * @return tempo de sobrevivência em segundos
+     */
     public double getTempoVivo() {
         synchronized(this.trava_estado) {
             return (double) this.tempo_sobrevivencia.getTempoVivoSegundos();
         }
     }
     
+    /**
+     * Retorna o gerenciador de contagem e estágios de monstros consumidos.
+     *
+     * @return instância de {@link Consumo}
+     */
     public Consumo getConsumo() {
         return this.consumo;
     }
 
+    /**
+     * Retorna o controlador de estado da fome do jogador.
+     *
+     * @return instância de {@link Fome}
+     */
     public Fome getFome() {
         return this.fome;
     }
 
+    /**
+     * Vincula o painel gráfico responsável por exibir a renderização do jogo.
+     *
+     * @param painel instância de {@link PainelJogo}
+     * @throws IllegalArgumentException se {@code painel} for nulo
+     */
     public void setPainel(PainelJogo painel) {
         if(painel == null) {
             throw new IllegalArgumentException("A instância de painel não pode ser nula");

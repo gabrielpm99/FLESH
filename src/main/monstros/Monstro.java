@@ -8,6 +8,10 @@ import main.entidades.Entidade;
 import main.jogadores.Jogador;
 import main.mapas.Mapa;
 
+/**
+ * Classe abstrata que representa as criaturas consumíveis do jogo,
+ * definindo comportamento de perambulação aleatória, fuga do jogador, morte e respawn.
+ */
 public abstract class Monstro extends Entidade {
     private final Random randomico;
 
@@ -24,6 +28,16 @@ public abstract class Monstro extends Entidade {
 
     private int chance_troca_direcao;
     
+    /**
+     * Constrói um monstro com atributos físicos e parâmetros comportamentais de fuga e direção.
+     *
+     * @param largura largura do monstro em pixels
+     * @param altura altura do monstro em pixels
+     * @param velocidade velocidade de deslocamento em pixels por tick
+     * @param distancia_fuga distância máxima em pixels na qual o monstro passa a fugir do jogador
+     * @param chance_troca_direcao fator inverso de probabilidade para sorteio de nova direção
+     * @throws IllegalArgumentException se {@code distancia_fuga} for menor ou igual a zero
+     */
     public Monstro(int largura, int altura, int velocidade, int distancia_fuga, int chance_troca_direcao) {
         super(largura, altura, velocidade);
         
@@ -48,6 +62,13 @@ public abstract class Monstro extends Entidade {
     }
 
 
+    /**
+     * Movimenta o monstro pelo mapa, sorteando novas direções aleatoriamente quando não está
+     * em fuga e revertendo deslocamentos que ultrapassem as bordas da área jogável.
+     *
+     * @param mapa mapa que delimita o espaço de movimentação do monstro
+     * @throws IllegalArgumentException se {@code mapa} for nulo
+     */
     @Override
     public void movimentar(Mapa mapa) {
         if(mapa == null) {
@@ -79,6 +100,15 @@ public abstract class Monstro extends Entidade {
         }
     }
 
+    /**
+     * Posiciona o monstro em coordenadas aleatórias dentro dos limites do mapa
+     * e reinicia seus estados de vida, fuga e temporizador de respawn.
+     *
+     * @param coord_x_mapa coordenada X inicial da área útil do mapa
+     * @param coord_y_mapa coordenada Y inicial da área útil do mapa
+     * @param largura_mapa largura total da área útil do mapa em pixels
+     * @param altura_mapa altura total da área útil do mapa em pixels
+     */
     public void inicializar(int coord_x_mapa, int coord_y_mapa, int largura_mapa, int altura_mapa) {
         this.coord_x = (coord_x_mapa + this.randomico.nextInt(largura_mapa - this.largura));
         this.coord_y = (coord_y_mapa + this.randomico.nextInt(altura_mapa - this.altura));
@@ -89,6 +119,9 @@ public abstract class Monstro extends Entidade {
         this.resetTempoRespawnDecorridoNanos();
     }
 
+    /**
+     * Sorteia uma nova direção não nula nos eixos X e Y entre os valores -1, 0 e 1.
+     */
     private void sortearDirecao() {
         this.direcao_eixo_x = this.randomico.nextInt(3) - 1;
         this.direcao_eixo_y = this.randomico.nextInt(3) - 1;
@@ -99,6 +132,13 @@ public abstract class Monstro extends Entidade {
     }
 
 
+    /**
+     * Avalia a proximidade do jogador e ajusta a direção do monstro para o sentido oposto
+     * caso ele esteja dentro do raio de fuga configurado.
+     *
+     * @param jogador instância do jogador a ser evitado
+     * @throws IllegalArgumentException se {@code jogador} for nulo
+     */
     public void fugir(Jogador jogador) {
         if(jogador == null) {
             throw new IllegalArgumentException("A instância de jogador não pode ser nula");
@@ -130,29 +170,61 @@ public abstract class Monstro extends Entidade {
     }
 
 
+    /**
+     * Incrementa o tempo decorrido desde a morte do monstro para controle de reaparecimento.
+     *
+     * @param nanos_decorridos tempo em nanossegundos a ser somado ao contador de respawn
+     */
     public void addTempoRespawnDecorridoNanos(long nanos_decorridos) {
         this.tempo_respawn_decorrido_nanos += nanos_decorridos;
     }
 
+    /**
+     * Retorna o tempo acumulado desde que o monstro foi consumido.
+     *
+     * @return tempo decorrido para respawn em nanossegundos
+     */
     public long getTempoRespawnDecorridoNanos() {
         return this.tempo_respawn_decorrido_nanos;
     }
 
+    /**
+     * Zera o contador de tempo decorrido para respawn do monstro.
+     */
     public void resetTempoRespawnDecorridoNanos() {
         this.tempo_respawn_decorrido_nanos = 0;
     }
 
+    /**
+     * Retorna o tempo total necessário para que este tipo de monstro reapareça após morrer.
+     *
+     * @return tempo de respawn em milissegundos
+     */
     public abstract int getTempoRespawnMs();
 
+    /**
+     * Indica se o monstro está vivo e ativo no mapa.
+     *
+     * @return {@code true} se o monstro estiver vivo; {@code false} se estiver aguardando respawn
+     */
     public boolean getEstaVivo() {
         return this.esta_vivo;
     }
 
+    /**
+     * Marca o monstro como morto após ser consumido pelo jogador.
+     */
     public void morrer() {
         this.esta_vivo = false;
     }
 
 
+    /**
+     * Desenha o monstro na tela caso ele esteja vivo.
+     *
+     * @param g2d contexto gráfico 2D utilizado para renderização
+     * @throws IllegalArgumentException se {@code g2d} for nulo
+     */
     @Override
     public void desenhar(Graphics2D g2d) {
         if(g2d == null) {
