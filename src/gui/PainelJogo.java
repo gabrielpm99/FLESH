@@ -9,6 +9,8 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Toolkit;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.util.Arrays;
 import javax.swing.JPanel;
 import main.Game;
@@ -29,6 +31,12 @@ public class PainelJogo extends JPanel {
         this.debug = Arrays.asList(Argumentos.obter()).contains("--debug");
         
         addKeyListener(game.getInputTeclado());
+        addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                game.getInputTeclado().limparTeclas();
+            }
+        });
         setFocusable(true);
 
         setPreferredSize(new Dimension(Configuracoes.LARGURA_JANELA, Configuracoes.ALTURA_JANELA));
@@ -47,6 +55,7 @@ public class PainelJogo extends JPanel {
 
         desenharDebug(g2d);
         desenharHud(g2d);
+        desenharEstadoJogo(g2d);
 
         Toolkit.getDefaultToolkit().sync();
     }
@@ -57,6 +66,23 @@ public class PainelJogo extends JPanel {
 
         String string_tempo_sobrevivencia = String.format("Tempo: %.2fs", this.game.getTempoVivo());
         g2d.drawString(string_tempo_sobrevivencia, 50, 50);
+    }
+
+    private void desenharEstadoJogo(Graphics2D g2d) {
+        String estado = null;
+        if(!this.game.getJogador().getEstaVivo()) {
+            estado = "FIM DE JOGO - R para reiniciar";
+        } else if(this.game.getPausado()) {
+            estado = "PAUSADO - P para continuar";
+        }
+
+        if(estado != null) {
+            g2d.setColor(Color.BLACK);
+            g2d.setFont(FONTE_HUD);
+            int x = (getWidth() - g2d.getFontMetrics().stringWidth(estado)) / 2;
+            int y = getHeight() / 2;
+            g2d.drawString(estado, x, y);
+        }
     }
 
     private void desenharDebug(Graphics2D g2d) {

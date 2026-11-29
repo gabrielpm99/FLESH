@@ -46,8 +46,14 @@ public class Game {
     private final InputTeclado input_teclado;
 
     private final List<Desenhavel> lista_elementos_desenhaveis;
+    private final Object trava_estado;
+
+    private volatile boolean pausado;
 
     public Game() {
+        this.trava_estado = new Object();
+        this.pausado = false;
+
         this.mapa_factory = new MapaFactory();
         this.jogador_factory = new JogadorFactory();
 
@@ -61,7 +67,11 @@ public class Game {
         this.fome = new Fome();
         this.tempo_sobrevivencia = new TempoSobrevivencia();
 
-        this.input_teclado = new InputTeclado(jogador);
+        this.input_teclado = new InputTeclado(
+            this.jogador,
+            this::alternarPausa,
+            this::resetar
+        );
 
         this.lista_elementos_desenhaveis = new ArrayList<>();
         adicionarDesenhaveis(this.mapa, this.jogador);
@@ -82,21 +92,22 @@ public class Game {
     }
 
     private void atualizarEstadosJogo() {
-        if(!(this.jogador.getEstaVivo())) {
-            this.parar();
-            return;
+        synchronized(this.trava_estado) {
+            if(this.pausado || !this.jogador.getEstaVivo()) {
+                return;
+            }
+
+            this.jogador.movimentar(this.mapa);
+
+            if(!(this.jogador.getMovimentouPrimeiraVez())) {
+                return;
+            }
+
+            this.gerenciador_monstros.gerenciar();
+            this.gerenciador_serras.gerenciar();
+            this.gerenciador_fome.gerenciar();
+            this.gerenciador_tempo_sobrevivencia.gerenciar();
         }
-
-        this.jogador.movimentar(this.mapa);
-
-        if(!(this.jogador.getMovimentouPrimeiraVez())) {
-            return;
-        }
-
-        this.gerenciador_monstros.gerenciar();
-        this.gerenciador_serras.gerenciar();
-        this.gerenciador_fome.gerenciar();
-        this.gerenciador_tempo_sobrevivencia.gerenciar();
     }
 
     private void atualizarPainel() {
@@ -134,9 +145,11 @@ public class Game {
             throw new IllegalArgumentException("A instância de g2d (gui) não pode ser nula");
         }
 
-        synchronized (this.lista_elementos_desenhaveis) {
-            for(Desenhavel elemento : this.lista_elementos_desenhaveis) {
-                elemento.desenhar(g2d);
+        synchronized(this.trava_estado) {
+            synchronized (this.lista_elementos_desenhaveis) {
+                for(Desenhavel elemento : this.lista_elementos_desenhaveis) {
+                    elemento.desenhar(g2d);
+                }
             }
         }
     }
@@ -147,6 +160,35 @@ public class Game {
 
     public void parar() {
         this.game_loop.parar();
+    }
+
+    public void alternarPausa() {
+        synchronized(this.trava_estado) {
+            if(!this.jogador.getEstaVivo()) {
+                return;
+            }
+
+            this.pausado = !this.pausado;
+            if(this.pausado) {
+                this.jogador.limparMovimento();
+            }
+        }
+    }
+
+    public void resetar() {
+        synchronized(this.trava_estado) {
+            this.pausado = false;
+            this.jogador.inicializar(this.mapa);
+            this.consumo.resetar();
+            this.fome.resetar();
+            this.gerenciador_monstros.resetar();
+            this.gerenciador_serras.resetar();
+            this.gerenciador_tempo_sobrevivencia.resetar();
+        }
+    }
+
+    public boolean getPausado() {
+        return this.pausado;
     }
 
     public Mapa getMapa() {
@@ -162,7 +204,9 @@ public class Game {
     }
 
     public double getTempoVivo() {
-        return (double) this.tempo_sobrevivencia.getTempoVivoSegundos();
+        synchronized(this.trava_estado) {
+            return (double) this.tempo_sobrevivencia.getTempoVivoSegundos();
+        }
     }
 
     public void setPainel(PainelJogo painel) {

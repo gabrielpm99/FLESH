@@ -84,6 +84,8 @@ public abstract class Monstro extends Entidade {
         this.coord_y = (coord_y_mapa + this.randomico.nextInt(altura_mapa - this.altura));
 
         this.esta_vivo = true;
+        this.esta_fugindo = false;
+        sortearDirecao();
         this.resetTempoRespawnDecorridoNanos();
     }
 

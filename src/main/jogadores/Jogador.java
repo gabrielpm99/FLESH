@@ -84,11 +84,20 @@ public abstract class Jogador extends Entidade {
         this.coord_x = (mapa.getCoordX() + ((mapa.getLargura() - this.largura) / 2));
         this.coord_y = (mapa.getCoordY() + ((mapa.getAltura() - this.altura) / 2));
 
+        this.esta_vivo = true;
         this.movimentou_primeira_vez = false;
+        limparMovimento();
     }
 
     public void morrer() {
         this.esta_vivo = false;
+    }
+
+    public void limparMovimento() {
+        this.movimentando_cima = false;
+        this.movimentando_baixo = false;
+        this.movimentando_esquerda = false;
+        this.movimentando_direita = false;
     }
 
     public void moverParaCima(boolean pode_mover) {

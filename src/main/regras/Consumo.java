@@ -17,6 +17,10 @@ public class Consumo {
         this.monstros_consumidos += 1;
     }
 
+    public void resetar() {
+        this.monstros_consumidos = 0;
+    }
+
     public int getEstagio() {
         if(this.monstros_consumidos < ESTAGIO_1) {
             return 0;

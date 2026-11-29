@@ -13,6 +13,10 @@ public class Fome {
         this.tempo_fome_decorrido_nanos = 0;
     }
 
+    public void resetar() {
+        saciarFome();
+    }
+
     public long getTempoFomeDecorridoNanos() {
         return this.tempo_fome_decorrido_nanos;
     }
