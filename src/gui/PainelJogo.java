@@ -60,12 +60,36 @@ public class PainelJogo extends JPanel {
         Toolkit.getDefaultToolkit().sync();
     }
 
-    private void desenharHud(Graphics2D g2d) {
+    private void desenharTempoSobrevivencia(Graphics2D g2d) {
         g2d.setColor(Color.BLACK);
         g2d.setFont(FONTE_HUD);
 
         String string_tempo_sobrevivencia = String.format("Tempo: %.2fs", this.game.getTempoVivo());
-        g2d.drawString(string_tempo_sobrevivencia, 50, 50);
+        g2d.drawString(string_tempo_sobrevivencia, 30, 50);
+
+    }
+
+    private void desenharMonstrosConsumidos(Graphics2D g2d) {
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(FONTE_HUD);
+
+        String string_monstros_consumidos = String.format("Monstros consumidos: %d", this.game.getConsumo().getMonstrosConsumidos());
+        g2d.drawString(string_monstros_consumidos, 30, 80);
+    }
+
+    private void desenharFome(Graphics2D g2d) {
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(FONTE_HUD);
+
+        String fome = String.format("Fome: %d / 5", this.game.getFome().getTempoFomeDecorridoNanos()/Configuracoes.NANOS_POR_SEGUNDO);
+        g2d.drawString(fome, 30, 110);
+    }
+    
+
+    private void desenharHud(Graphics2D g2d) {
+        desenharTempoSobrevivencia(g2d);
+        desenharMonstrosConsumidos(g2d);
+        desenharFome(g2d);
     }
 
     private void desenharEstadoJogo(Graphics2D g2d) {

@@ -208,6 +208,14 @@ public class Game {
             return (double) this.tempo_sobrevivencia.getTempoVivoSegundos();
         }
     }
+    
+    public Consumo getConsumo() {
+        return this.consumo;
+    }
+
+    public Fome getFome() {
+        return this.fome;
+    }
 
     public void setPainel(PainelJogo painel) {
         if(painel == null) {
