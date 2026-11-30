@@ -17,8 +17,6 @@
   </a>
 </p>
 
-<hr />
-
 ## Sobre o jogo
 
 Controle o jogador, consuma monstros para saciar a fome e sobreviva às serras. A partida termina quando o jogador é atingido por uma serra ou se ficar sem se alimentar.
