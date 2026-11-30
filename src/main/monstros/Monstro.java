@@ -5,7 +5,6 @@ import java.awt.Graphics2D;
 import java.util.Random;
 
 import main.entidades.Entidade;
-import main.jogadores.Jogador;
 import main.mapas.Mapa;
 
 /**
