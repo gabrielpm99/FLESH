@@ -29,6 +29,7 @@ O painel exibe o tempo de sobrevivência, a quantidade de monstros consumidos e 
 - [Requisitos](#requisitos)
 - [Compilação e execução](#compilação-e-execução)
 - [Organização do projeto](#organização-do-projeto)
+- [Padrão Factory](#padrão-factory)
 
 ## Requisitos
 
@@ -47,6 +48,14 @@ Não há dependências externas. É possível compilar com GNU Make ou, no Windo
   - `factories/` e `enums/`: criação e seleção das variantes disponíveis.
   - `regras/`: fome, consumo e tempo de sobrevivência.
 - `src/test/`: testes automatizados.
+
+## Padrão Factory
+
+O jogo usa o padrão Factory para permitir a criação de novos elementos sem que o código saiba exatamente a nova classe implementada.
+
+Por exemplo, `MapaFactory` e `JogadorFactory` são usadas por `Game` para criar o mapa e o jogador; `MonstroFactory` e `SerraFactory` são usadas pelos respectivos geradores. Depois da criação, o restante do jogo trabalha com os tipos abstratos `Mapa`, `Jogador`, `Monstro` e `Serra`, sem precisar conhecer as classes concretas.
+
+Essa organização centraliza a instanciação dos objetos, reduz o acoplamento entre os componentes e facilita acrescentar variantes sem espalhar condicionais de criação pelo código. Atualmente, mapa, jogador e monstro usam a variante básica, enquanto as serras têm quatro variantes selecionadas pela factory.
 
 ## Compilação e execução
 
