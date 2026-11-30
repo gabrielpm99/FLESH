@@ -4,6 +4,7 @@ import config.Configuracoes;
 import gui.JanelaJogo;
 import gui.PainelJogo;
 import input.InputTeclado;
+import java.util.ArrayList;
 import main.Game;
 import main.GameLoop;
 import main.geradores.GeradorMonstros;
@@ -60,13 +61,14 @@ public final class ParametrosNulosTest {
         esperarExcecao(() -> new GerenciadorTempoSobrevivencia(null, jogador), "GerenciadorTempoSobrevivencia deve rejeitar TempoSobrevivencia nulo");
         esperarExcecao(() -> new GerenciadorTempoSobrevivencia(tempo, null), "GerenciadorTempoSobrevivencia deve rejeitar Jogador nulo");
         esperarExcecao(() -> new GerenciadorSerras(null, jogador, mapa), "GerenciadorSerras deve rejeitar Gerador nulo");
-        esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, null, fome), "GerenciadorMonstros deve rejeitar Consumo nulo");
-        esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, consumo, null), "GerenciadorMonstros deve rejeitar Fome nula");
+        esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, null, fome, new ArrayList<>()), "GerenciadorMonstros deve rejeitar Consumo nulo");
+        esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, consumo, null, new ArrayList<>()), "GerenciadorMonstros deve rejeitar Fome nula");
+        esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, consumo, fome, null), "GerenciadorMonstros deve rejeitar lista de serras nula");
 
         // Métodos de domínio com parâmetros nulos
         esperarExcecao(() -> jogador.movimentar(null), "Jogador.movimentar deve rejeitar Mapa nulo");
         esperarExcecao(() -> monstro.movimentar(null), "Monstro.movimentar deve rejeitar Mapa nulo");
-        esperarExcecao(() -> monstro.fugir(null), "Monstro.fugir deve rejeitar Jogador nulo");
+        esperarExcecao(() -> monstro.calcularDirecaoFuga(null), "Monstro.calcularDirecaoFuga deve rejeitar Entidade nula");
         esperarExcecao(() -> serra.movimentar(null), "Serra.movimentar deve rejeitar Mapa nulo");
         esperarExcecao(() -> mapa.checarColisaoRetangulo(null), "Mapa.checarColisaoRetangulo deve rejeitar Entidade nula");
         esperarExcecao(() -> game.setPainel(null), "Game.setPainel deve rejeitar PainelJogo nulo");

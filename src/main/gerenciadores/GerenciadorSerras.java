@@ -1,5 +1,7 @@
 package main.gerenciadores;
 
+import java.util.List;
+
 import main.enums.SerraEnum;
 import main.geradores.Gerador;
 import main.jogadores.Jogador;
@@ -51,5 +53,9 @@ public class GerenciadorSerras extends Gerenciador<Serra, SerraEnum> {
      */
     private void matarJogador() {
         this.jogador.morrer();
+    }
+
+    public List<Serra> getListaEntidades() {
+        return this.lista_entidades;
     }
 }

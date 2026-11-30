@@ -21,6 +21,10 @@ public abstract class Monstro extends Entidade {
 
     private long tempo_respawn_decorrido_nanos;
 
+    private int soma_direcao_eixo_x = 0;
+    private int soma_direcao_eixo_y = 0;
+    private boolean existe_entidade_proxima = false;
+
     private int direcao_eixo_x;
     private int direcao_eixo_y;
 
@@ -132,40 +136,62 @@ public abstract class Monstro extends Entidade {
     }
 
 
+    public void fugir() {
+        this.esta_fugindo = existe_entidade_proxima;
+
+        if(this.esta_fugindo) {
+            int nova_direcao_eixo_x = Integer.signum(soma_direcao_eixo_x);
+            int nova_direcao_eixo_y = Integer.signum(soma_direcao_eixo_y);
+
+            if(nova_direcao_eixo_x == 0 && nova_direcao_eixo_y == 0) {
+                sortearDirecao();
+            } else {
+                this.direcao_eixo_x = nova_direcao_eixo_x;
+                this.direcao_eixo_y = nova_direcao_eixo_y;
+            }
+
+            this.soma_direcao_eixo_x = 0;
+            this.soma_direcao_eixo_y = 0;
+            this.existe_entidade_proxima = false;
+        }
+    }
+
+
     /**
-     * Avalia a proximidade do jogador e ajusta a direção do monstro para o sentido oposto
-     * caso ele esteja dentro do raio de fuga configurado.
+     * Avalia a proximidade de uma ou mais entidades e ajusta a direção do monstro
+     * para o sentido oposto resultante caso alguma delas esteja dentro do raio de fuga configurado.
      *
-     * @param jogador instância do jogador a ser evitado
-     * @throws IllegalArgumentException se {@code jogador} for nulo
+     * @param entidades entidades a serem evitadas
+     * @throws IllegalArgumentException se o array de entidades ou algum de seus elementos for nulo
      */
-    public void fugir(Jogador jogador) {
-        if(jogador == null) {
-            throw new IllegalArgumentException("A instância de jogador não pode ser nula");
+    public void calcularDirecaoFuga(Entidade entidade) {
+        if(entidade == null) {
+            throw new IllegalArgumentException("A lista de entidades não pode ser nula");
         }
 
-        int distancia_eixo_x = Math.abs(this.coord_x - jogador.getCoordX());
-        int distancia_eixo_y = Math.abs(this.coord_y - jogador.getCoordY());
+        int soma_raios_eixo_x = (this.largura / 2) + (entidade.getLargura() / 2);
+        int soma_raios_eixo_y = (this.altura / 2) + (entidade.getAltura() / 2);
+
+        int distancia_eixo_x = Math.abs(this.getCoordXCentro() - entidade.getCoordXCentro()) - soma_raios_eixo_x;
+        int distancia_eixo_y = Math.abs(this.getCoordYCentro() - entidade.getCoordYCentro()) - soma_raios_eixo_y;
 
         if((distancia_eixo_x <= this.distancia_fuga) && (distancia_eixo_y <= this.distancia_fuga)) {
-            this.esta_fugindo = true;
+            existe_entidade_proxima = true;
 
-            if(this.coord_x < jogador.getCoordX()) {
-                this.direcao_eixo_x = -1;
+            if(this.getCoordXCentro() < entidade.getCoordXCentro()) {
+                soma_direcao_eixo_x -= 1;
             } 
-            else if(this.coord_x > jogador.getCoordX()) {
-                this.direcao_eixo_x = 1;
+            else if(this.getCoordXCentro() > entidade.getCoordXCentro()) {
+                soma_direcao_eixo_x += 1;
             }
+            
 
-
-            if(this.coord_y < jogador.getCoordY()) {
-                this.direcao_eixo_y = -1;
+            if(this.getCoordYCentro() < entidade.getCoordYCentro()) {
+                soma_direcao_eixo_y -= 1;
             } 
-            else if(this.coord_y > jogador.getCoordY()) {
-                this.direcao_eixo_y = 1;
+            else if(this.getCoordYCentro() > entidade.getCoordYCentro()) {
+                    soma_direcao_eixo_y += 1;
             }
-        } else {
-            this.esta_fugindo = false;
         }
     }
 

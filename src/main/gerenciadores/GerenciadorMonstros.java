@@ -1,5 +1,7 @@
 package main.gerenciadores;
 
+import java.util.List;
+
 import config.Configuracoes;
 import main.enums.MonstroEnum;
 import main.geradores.Gerador;
@@ -8,6 +10,7 @@ import main.mapas.Mapa;
 import main.monstros.Monstro;
 import main.regras.Consumo;
 import main.regras.Fome;
+import main.serras.Serra;
 
 /**
  * Gerenciador especializado nos monstros do jogo, coordenando fuga, movimentação,
@@ -16,6 +19,7 @@ import main.regras.Fome;
 public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
     private final Consumo consumo;
     private final Fome fome;
+    private final List<Serra> lista_serras;
 
     /**
      * Constrói o gerenciador de monstros e gera a população inicial no mapa.
@@ -27,7 +31,7 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
      * @param fome controlador de fome saciada ao consumir um monstro
      * @throws IllegalArgumentException se {@code consumo} ou {@code fome} forem nulos
      */
-    public GerenciadorMonstros(Gerador<Monstro, MonstroEnum> gerador, Jogador jogador, Mapa mapa, Consumo consumo, Fome fome) {
+    public GerenciadorMonstros(Gerador<Monstro, MonstroEnum> gerador, Jogador jogador, Mapa mapa, Consumo consumo, Fome fome, List<Serra> lista_serras) {
         super(gerador, jogador, mapa);
 
         if(consumo == null) {
@@ -39,6 +43,7 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
 
         this.consumo = consumo;
         this.fome = fome;
+        this.lista_serras = lista_serras;
 
         this.lista_entidades.addAll(this.gerador.gerar());
     }
@@ -64,7 +69,12 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
                 continue;
             }
 
-            monstro.fugir(this.jogador);
+            monstro.calcularDirecaoFuga(this.jogador);
+            for(Serra serra : this.lista_serras) {
+                monstro.calcularDirecaoFuga(serra);
+            }
+
+            monstro.fugir();
             monstro.movimentar(this.mapa);
             if(monstro.checarColisaoCirculos(monstro, this.jogador)) {
                 this.consumo.consumir();

@@ -88,7 +88,7 @@ public class Game {
         this.gerador_serras = new GeradorSerras(this.mapa, this.jogador);
 
         this.gerenciador_serras = new GerenciadorSerras(this.gerador_serras, this.jogador, this.mapa);
-        this.gerenciador_monstros = new GerenciadorMonstros(this.gerador_monstros, this.jogador, this.mapa, this.consumo, this.fome);
+        this.gerenciador_monstros = new GerenciadorMonstros(this.gerador_monstros, this.jogador, this.mapa, this.consumo, this.fome, this.gerenciador_serras.getListaEntidades());
         this.gerenciador_fome = new GerenciadorFome(this.fome, this.jogador);
         this.gerenciador_tempo_sobrevivencia = new GerenciadorTempoSobrevivencia(this.tempo_sobrevivencia, this.jogador);
 
