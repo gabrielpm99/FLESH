@@ -11,17 +11,47 @@ Controle o jogador, consuma monstros para saciar a fome e sobreviva às serras. 
 
 Não é necessário instalar dependências externas nem usar um gerenciador de build.
 
-## Usar o Makefile
+## Compilar e executar
 
-Com GNU Make e um shell compatível com Unix (Linux/macOS, WSL ou Git Bash no Windows), os comandos abaixo automatizam a compilação e execução:
+### Linux e macOS
+
+Com GNU Make e um shell Unix, use:
 
 ```sh
 make            # compila
+make jar        # compila e cria FLESH.jar
 make run        # compila e inicia o jogo
 make debug      # compila e inicia com --debug
 make test       # compila e executa os testes
 make clean      # remove os arquivos compilados em bin/
 ```
+
+O Makefile não usa `find`, GNU Make pode ser usado em Linux, macOS e Windows.
+
+### Windows
+
+No Prompt de Comando ou no PowerShell, use o script nativo sem depender de GNU Make:
+
+```bat
+make.bat            # compila
+make.bat jar        # compila e cria FLESH.jar
+make.bat run        # compila e inicia o jogo
+make.bat debug      # compila e inicia com --debug
+make.bat test       # compila e executa os testes
+make.bat clean      # remove os arquivos compilados em bin/
+```
+
+No PowerShell, o comando também pode ser escrito como `.\make.bat`.
+
+Também é possível usar GNU Make no Windows (por exemplo, no Git Bash ou em uma instalação nativa); neste caso, os mesmos comandos `make`, `make run`, `make test` e `make clean` são suportados.
+
+O arquivo executável `FLESH.jar` é criado na raiz do projeto. Depois de gerá-lo, você pode iniciá-lo em qualquer plataforma com:
+
+```sh
+java -jar FLESH.jar
+```
+
+No Windows, execute o mesmo comando no Prompt de Comando ou no PowerShell.
 
 ## Compilar e executar manualmente
 
