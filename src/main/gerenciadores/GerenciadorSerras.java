@@ -3,7 +3,6 @@ package main.gerenciadores;
 import java.util.List;
 import java.util.function.IntSupplier;
 
-import config.Configuracoes;
 import main.enums.SerraEnum;
 import main.geradores.Gerador;
 import main.jogadores.Jogador;
