@@ -12,6 +12,10 @@ import main.mapas.Mapa;
  * definindo comportamento de perambulação aleatória, fuga do jogador, morte e respawn.
  */
 public abstract class Monstro extends Entidade {
+    /** Quantidade inicial de monstros gerados na partida. */
+    public static final int QUANTIDADE_MONSTROS = 5;
+    private static final int AJUSTE_REGIAO_NASCIMENTO = 1;
+
     private final Random randomico;
 
     private final int distancia_fuga;
@@ -113,8 +117,8 @@ public abstract class Monstro extends Entidade {
      * @param altura_mapa altura total da área útil do mapa em pixels
      */
     public void inicializar(int coord_x_mapa, int coord_y_mapa, int largura_mapa, int altura_mapa) {
-        this.coord_x = (coord_x_mapa + this.randomico.nextInt(largura_mapa - this.largura));
-        this.coord_y = (coord_y_mapa + this.randomico.nextInt(altura_mapa - this.altura));
+        this.coord_x = ((coord_x_mapa + AJUSTE_REGIAO_NASCIMENTO) + (this.randomico.nextInt(largura_mapa - this.largura) - AJUSTE_REGIAO_NASCIMENTO));
+        this.coord_y = ((coord_y_mapa + AJUSTE_REGIAO_NASCIMENTO) + (this.randomico.nextInt(altura_mapa - this.altura) - AJUSTE_REGIAO_NASCIMENTO));
 
         this.esta_vivo = true;
         this.esta_fugindo = false;
@@ -227,9 +231,9 @@ public abstract class Monstro extends Entidade {
     /**
      * Retorna o tempo total necessário para que este tipo de monstro reapareça após morrer.
      *
-     * @return tempo de respawn em milissegundos
+     * @return tempo de respawn em nanossegundos
      */
-    public abstract int getTempoRespawnMs();
+    public abstract long getTempoRespawnNanos();
 
     /**
      * Indica se o monstro está vivo e ativo no mapa.

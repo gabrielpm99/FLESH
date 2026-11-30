@@ -60,7 +60,7 @@ public final class ParametrosNulosTest {
         esperarExcecao(() -> new GerenciadorFome(fome, null), "GerenciadorFome deve rejeitar Jogador nulo");
         esperarExcecao(() -> new GerenciadorTempoSobrevivencia(null, jogador), "GerenciadorTempoSobrevivencia deve rejeitar TempoSobrevivencia nulo");
         esperarExcecao(() -> new GerenciadorTempoSobrevivencia(tempo, null), "GerenciadorTempoSobrevivencia deve rejeitar Jogador nulo");
-        esperarExcecao(() -> new GerenciadorSerras(null, jogador, mapa), "GerenciadorSerras deve rejeitar Gerador nulo");
+        esperarExcecao(() -> new GerenciadorSerras(null, jogador, mapa, consumo::getEstagio), "GerenciadorSerras deve rejeitar Gerador nulo");
         esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, null, fome, new ArrayList<>()), "GerenciadorMonstros deve rejeitar Consumo nulo");
         esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, consumo, null, new ArrayList<>()), "GerenciadorMonstros deve rejeitar Fome nula");
         esperarExcecao(() -> new GerenciadorMonstros(new GeradorMonstros(mapa, jogador), jogador, mapa, consumo, fome, null), "GerenciadorMonstros deve rejeitar lista de serras nula");

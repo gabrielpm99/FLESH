@@ -6,6 +6,7 @@ import config.Configuracoes;
  * Armazena e converte o tempo total em que o jogador permaneceu vivo durante a partida.
  */
 public class TempoSobrevivencia {
+    /** Tempo acumulado de sobrevivência do jogador, em nanossegundos. */
     private long tempo_vivo_nanos;
 
     /**
@@ -42,6 +43,6 @@ public class TempoSobrevivencia {
      * @return tempo vivo em segundos com precisão decimal
      */
     public double getTempoVivoSegundos() {
-        return this.tempo_vivo_nanos / (Configuracoes.NANOS_POR_MS * Configuracoes.MS_POR_SEGUNDO);
+        return (double) this.tempo_vivo_nanos / Configuracoes.NANOS_POR_SEGUNDO;
     }
 }

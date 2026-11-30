@@ -3,7 +3,6 @@ package main.geradores;
 import java.util.ArrayList;
 import java.util.List;
 
-import config.Configuracoes;
 import main.enums.MonstroEnum;
 import main.factories.MonstroFactory;
 import main.jogadores.Jogador;
@@ -30,13 +29,14 @@ public class GeradorMonstros extends Gerador<Monstro, MonstroEnum> {
     }
 
     /**
-     * Cria a quantidade configurada de monstros básicos e os posiciona na área jogável.
+     * Cria e posiciona na área jogável a quantidade de monstros definida por
+     * {@link Monstro#QUANTIDADE_MONSTROS}.
      *
      * @return lista de monstros gerados
      */
     @Override
     public List<Monstro> gerar() {
-        for(int i = 0; i < Configuracoes.QUANTIDADE_MONSTROS; i++) {
+        for(int i = 0; i < Monstro.QUANTIDADE_MONSTROS; i++) {
             Monstro monstro = this.factory.criar(MonstroEnum.BASICO);
             posicionar(monstro);
 

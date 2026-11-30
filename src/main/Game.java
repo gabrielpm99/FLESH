@@ -55,8 +55,9 @@ public class Game {
     private volatile boolean pausado;
 
     /**
-     * Constrói e inicializa todos os componentes da partida, incluindo mapa, jogador,
-     * regras de negócio, geradores, gerenciadores, lista de desenháveis e o loop principal.
+     * Constrói e inicializa os componentes da partida, incluindo mapa, jogador,
+     * regras, geradores, gerenciadores, elementos desenháveis e o loop principal.
+     * O estágio de consumo é conectado ao gerenciador que ativa as serras correspondentes.
      */
     public Game() {
         this.trava_estado = new Object();
@@ -87,7 +88,7 @@ public class Game {
         this.gerador_monstros = new GeradorMonstros(this.mapa, this.jogador);
         this.gerador_serras = new GeradorSerras(this.mapa, this.jogador);
 
-        this.gerenciador_serras = new GerenciadorSerras(this.gerador_serras, this.jogador, this.mapa);
+        this.gerenciador_serras = new GerenciadorSerras(this.gerador_serras, this.jogador, this.mapa, this.consumo::getEstagio);
         this.gerenciador_monstros = new GerenciadorMonstros(this.gerador_monstros, this.jogador, this.mapa, this.consumo, this.fome, this.gerenciador_serras.getListaEntidades());
         this.gerenciador_fome = new GerenciadorFome(this.fome, this.jogador);
         this.gerenciador_tempo_sobrevivencia = new GerenciadorTempoSobrevivencia(this.tempo_sobrevivencia, this.jogador);

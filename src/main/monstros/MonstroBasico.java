@@ -12,7 +12,8 @@ public class MonstroBasico extends Monstro {
     private static final int DISTANCIA_DE_FUGA = 25;
     private static final int CHANCE_TROCA_DIRECAO = 50;
 
-    private static final int TEMPO_RESPAWN_MONSTROS_MS = 3000;
+    /** Intervalo de respawn do monstro básico, em nanossegundos. */
+    private static final long TEMPO_RESPAWN_MONSTROS_NANOS = 3_000_000_000L;
 
     /**
      * Constrói um monstro básico com os parâmetros padrão da variante.
@@ -27,10 +28,10 @@ public class MonstroBasico extends Monstro {
     /**
      * Retorna o tempo de espera para o reaparecimento do monstro básico.
      *
-     * @return tempo de respawn em milissegundos
+     * @return tempo de respawn em nanossegundos
      */
     @Override
-    public int getTempoRespawnMs() {
-        return TEMPO_RESPAWN_MONSTROS_MS;
+    public long getTempoRespawnNanos() {
+        return TEMPO_RESPAWN_MONSTROS_NANOS;
     }
 }

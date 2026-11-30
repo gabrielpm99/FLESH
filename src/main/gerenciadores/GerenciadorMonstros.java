@@ -90,8 +90,8 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
     }
 
     /**
-     * Incrementa o tempo de espera dos monstros mortos e os reposiciona no mapa
-     * ao atingir o tempo necessário de reaparecimento.
+     * Incrementa em nanossegundos o tempo de espera dos monstros mortos e os
+     * reposiciona no mapa ao atingir o limite de respawn de cada tipo.
      */
     private void respawnar() {
         for(Monstro monstro : this.lista_entidades) {
@@ -99,11 +99,9 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
                 continue;
             }
 
-            long tempo_respawn_nanos = monstro.getTempoRespawnMs() * Configuracoes.NANOS_POR_MS;
-
             monstro.addTempoRespawnDecorridoNanos((long) Configuracoes.NANOS_POR_TICK);
 
-            if(monstro.getTempoRespawnDecorridoNanos() >= tempo_respawn_nanos) {
+            if(monstro.getTempoRespawnDecorridoNanos() >= monstro.getTempoRespawnNanos()) {
                 this.gerador.posicionar(monstro);
             }
         }

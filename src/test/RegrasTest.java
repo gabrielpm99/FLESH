@@ -109,7 +109,7 @@ public final class RegrasTest {
         Fome fome = new Fome();
         GerenciadorFome gerenciador_fome = new GerenciadorFome(fome, jogador);
 
-        long tempo_morte_nanos = Fome.TEMPO_MORTE_FOME_MS * Configuracoes.NANOS_POR_MS;
+        long tempo_morte_nanos = Fome.TEMPO_MORTE_FOME_NANOS;
         long nanos_por_tick = (long) Configuracoes.NANOS_POR_TICK;
         int ticks_ate_morrer = (int) Math.ceil((double) tempo_morte_nanos / nanos_por_tick);
 

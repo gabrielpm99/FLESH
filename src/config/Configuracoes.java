@@ -25,7 +25,4 @@ public final class Configuracoes {
 
     /** Quantidade de milissegundos contidos em um segundo. */
     public static final double MS_POR_SEGUNDO = 1000.0;
-
-    /** Quantidade inicial de monstros gerados na partida. */
-    public static final int QUANTIDADE_MONSTROS = 5;
 }

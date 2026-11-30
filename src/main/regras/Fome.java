@@ -5,9 +5,10 @@ package main.regras;
  * monstros até o limite fatal configurado.
  */
 public class Fome {
-    /** Tempo máximo em milissegundos que o jogador suporta sem se alimentar antes de morrer. */
-    public static final int TEMPO_MORTE_FOME_MS = 5000;
+    /** Tempo máximo sem alimentação antes da morte do jogador, em nanossegundos. */
+    public static final long TEMPO_MORTE_FOME_NANOS = 5_000_000_000L;
 
+    /** Tempo acumulado sem alimentação, em nanossegundos. */
     private long tempo_fome_decorrido_nanos;
 
     /**
@@ -41,12 +42,12 @@ public class Fome {
     }
 
     /**
-     * Retorna o limite de tempo para morte por inanição em milissegundos.
+     * Retorna o limite de tempo sem alimentação antes da morte por fome.
      *
-     * @return tempo limite de fome em milissegundos
+     * @return tempo limite de fome em nanossegundos
      */
-    public int getTempoMorteFomeMs() {
-        return TEMPO_MORTE_FOME_MS;
+    public long getTempoMorteFomeNanos() {
+        return TEMPO_MORTE_FOME_NANOS;
     }
 
     /**

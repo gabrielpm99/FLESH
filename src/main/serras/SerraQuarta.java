@@ -1,7 +1,5 @@
 package main.serras;
 
-import main.mapas.Mapa;
-
 import java.awt.Color;
 import java.awt.Graphics2D;
 
@@ -30,31 +28,21 @@ public class SerraQuarta extends Serra {
     }
     
     /**
-     * Movimenta a serra pelo mapa, invertendo o eixo da colisão e sorteando
-     * um novo sentido no eixo perpendicular ao atingir os limites da arena.
-     *
-     * @param mapa mapa que delimita a área de movimentação da serra
-     * @throws IllegalArgumentException se {@code mapa} for nulo
+     * Sorteia um novo sentido no eixo perpendicular a cada colisão.
      */
     @Override
-    public void movimentar(Mapa mapa) {
-        if(mapa == null) {
-            throw new IllegalArgumentException("A instância de mapa não pode ser nula");
-        }
+    protected void aoColidirEixoX() {
+        super.aoColidirEixoX();
+        sortearDirecaoEixoY();
+    }
 
-        this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_x *= -1;
-            sortearDirecaoEixoY();
-            this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        }
-
-        this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_y *= -1;
-            sortearDirecaoEixoX();
-            this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        }
+    /**
+     * Sorteia um novo sentido no eixo X após uma colisão no eixo Y.
+     */
+    @Override
+    protected void aoColidirEixoY() {
+        super.aoColidirEixoY();
+        sortearDirecaoEixoX();
     }
 
     /**
@@ -72,7 +60,7 @@ public class SerraQuarta extends Serra {
     }
 
     /**
-     * Desenha a serra na cor cinza-claro no contexto gráfico fornecido.
+     * Desenha a serra na cor cinza-claro se ela estiver ativa.
      *
      * @param g2d contexto gráfico 2D utilizado para renderização
      * @throws IllegalArgumentException se {@code g2d} for nulo
@@ -81,6 +69,10 @@ public class SerraQuarta extends Serra {
     public void desenhar(Graphics2D g2d) {
         if(g2d == null) {
             throw new IllegalArgumentException("A instância de g2d não pode ser nula");
+        }
+
+        if(!(this.esta_ativa)) {
+            return;
         }
         
         g2d.setColor(Color.lightGray);

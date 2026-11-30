@@ -105,7 +105,8 @@ public class PainelJogo extends JPanel {
     }
 
     /**
-     * Renderiza o indicador do nível atual de fome decorrida do jogador.
+     * Renderiza o tempo decorrido desde a última alimentação, em segundos com
+     * duas casas decimais.
      *
      * @param g2d contexto gráfico 2D utilizado para desenhar o texto
      */
@@ -113,7 +114,7 @@ public class PainelJogo extends JPanel {
         g2d.setColor(Color.BLACK);
         g2d.setFont(FONTE_HUD);
 
-        String fome = String.format("Fome: %d / 5", this.game.getFome().getTempoFomeDecorridoNanos()/Configuracoes.NANOS_POR_SEGUNDO);
+        String fome = String.format("Fome: %.2f / 5,00", (double) this.game.getFome().getTempoFomeDecorridoNanos() / Configuracoes.NANOS_POR_SEGUNDO);
         g2d.drawString(fome, 30, 110);
     }
     

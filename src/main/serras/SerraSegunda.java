@@ -29,7 +29,7 @@ public class SerraSegunda extends Serra {
     }
 
     /**
-     * Desenha a serra na cor amarela no contexto gráfico fornecido.
+     * Desenha a serra na cor amarela se ela estiver ativa.
      *
      * @param g2d contexto gráfico 2D utilizado para renderização
      * @throws IllegalArgumentException se {@code g2d} for nulo
@@ -38,6 +38,10 @@ public class SerraSegunda extends Serra {
     public void desenhar(Graphics2D g2d) {
         if(g2d == null) {
             throw new IllegalArgumentException("A instância de g2d não pode ser nula");
+        }
+
+        if(!(this.esta_ativa)) {
+            return;
         }
         
         g2d.setColor(Color.YELLOW);

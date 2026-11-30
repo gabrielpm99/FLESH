@@ -5,11 +5,9 @@ import java.util.Random;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-import main.mapas.Mapa;
-
 /**
  * Terceira variante de {@link Serra}, caracterizada por variar aleatoriamente
- * sua velocidade entre limites mínimo e máximo a cada colisão com as bordas do mapa.
+ * sua velocidade entre limites mínimo e máximo quando colide com o mapa.
  */
 public class SerraTerceira extends Serra {
     /** Diâmetro padrão da terceira serra em pixels. */
@@ -29,7 +27,6 @@ public class SerraTerceira extends Serra {
 
 
     private final Random randomico_vel;
-    private int velocidade = VELOCIDADE_MIN_SERRA;
     
     /**
      * Constrói uma instância de {@code SerraTerceira} com dimensões padrão
@@ -41,31 +38,11 @@ public class SerraTerceira extends Serra {
     }
 
     /**
-     * Movimenta a serra pelo mapa, invertendo a direção e sorteando uma nova velocidade
-     * sempre que houver colisão com as bordas da área jogável.
-     *
-     * @param mapa mapa que delimita a área de movimentação da serra
-     * @throws IllegalArgumentException se {@code mapa} for nulo
+     * Sorteia uma nova velocidade quando a movimentação comum detecta uma colisão.
      */
     @Override
-    public void movimentar(Mapa mapa) {
-        if(mapa == null) {
-            throw new IllegalArgumentException("A instância de mapa não pode ser nula");
-        }
-
-        this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_x *= -1;
-            sortearVelocidade();
-            this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        }
-
-        this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_y *= -1;
-            sortearVelocidade();
-            this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        }
+    protected void aoColidir() {
+        sortearVelocidade();
     }
 
     /**
@@ -77,7 +54,7 @@ public class SerraTerceira extends Serra {
     }
 
     /**
-     * Desenha a serra na cor laranja no contexto gráfico fornecido.
+     * Desenha a serra na cor laranja se ela estiver ativa.
      *
      * @param g2d contexto gráfico 2D utilizado para renderização
      * @throws IllegalArgumentException se {@code g2d} for nulo
@@ -86,6 +63,10 @@ public class SerraTerceira extends Serra {
     public void desenhar(Graphics2D g2d) {
         if(g2d == null) {
             throw new IllegalArgumentException("A instância de g2d não pode ser nula");
+        }
+
+        if(!(this.esta_ativa)) {
+            return;
         }
         
         g2d.setColor(Color.ORANGE);

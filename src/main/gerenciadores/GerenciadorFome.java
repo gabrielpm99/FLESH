@@ -39,15 +39,13 @@ public class GerenciadorFome {
     }
 
     /**
-     * Incrementa o tempo decorrido sem alimentação e marca o jogador como morto
-     * caso o tempo limite seja alcançado.
+     * Soma ao contador de fome o tempo de um tick, em nanossegundos, e marca
+     * o jogador como morto ao atingir o limite definido por {@link Fome}.
      */
     protected void atualizar() {
         this.fome.addTempoFomeDecorridoNanos((long) Configuracoes.NANOS_POR_TICK);
 
-        long tempo_morte_fome_nanos = this.fome.getTempoMorteFomeMs() * Configuracoes.NANOS_POR_MS;
-
-        if(this.fome.getTempoFomeDecorridoNanos() >= tempo_morte_fome_nanos) {
+        if(this.fome.getTempoFomeDecorridoNanos() >= this.fome.getTempoMorteFomeNanos()) {
             this.jogador.morrer();
         }
     }

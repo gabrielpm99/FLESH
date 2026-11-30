@@ -2,14 +2,15 @@ package main.mapas;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
+import java.awt.Shape;
+import java.awt.geom.Rectangle2D;
 
 import interfaces.Colidivel;
 import interfaces.Desenhavel;
 import main.entidades.Entidade;
 
 /**
- * Classe abstrata que representa a arena jogável, definindo seus limites geométricos,
+ * Classe abstrata que representa a arena jogável, definindo sua geometria,
  * centralização na janela, detecção de saída de borda e renderização.
  */
 public abstract class Mapa implements Colidivel, Desenhavel {
@@ -47,10 +48,10 @@ public abstract class Mapa implements Colidivel, Desenhavel {
     }
 
     /**
-     * Verifica se a entidade ultrapassou os limites internos da área retangular do mapa.
+     * Verifica se a entidade está fora dos limites retangulares do mapa.
      *
      * @param entidade entidade cuja posição e dimensões serão verificadas
-     * @return {@code true} se alguma parte da entidade estiver fora dos limites do mapa; {@code false} caso contrário
+     * @return {@code true} se a entidade ultrapassar os limites; caso contrário, {@code false}
      * @throws IllegalArgumentException se {@code entidade} for nula
      */
     @Override
@@ -64,13 +65,13 @@ public abstract class Mapa implements Colidivel, Desenhavel {
 
 
     /**
-     * Retorna o retângulo que delimita a área útil do mapa.
+     * Retorna a forma geométrica que delimita a área jogável do mapa.
      *
-     * @return objeto {@link Rectangle} representando os limites do mapa
+     * @return área do mapa como {@link Shape}
      */
     @Override
-    public Rectangle getArea() {
-        return new Rectangle(this.coord_x, this.coord_y, this.largura, this.altura);
+    public Shape getArea() {
+        return new Rectangle2D.Double(this.coord_x, this.coord_y, this.largura, this.altura);
     }
 
     /**
@@ -111,13 +112,13 @@ public abstract class Mapa implements Colidivel, Desenhavel {
 
 
     /**
-     * Desenha a borda retangular que delimita a arena do mapa.
+     * Desenha o contorno da área jogável no contexto gráfico fornecido.
      *
      * @param g2d contexto gráfico 2D utilizado para renderização
      */
     @Override
     public void desenhar(Graphics2D g2d) {
         g2d.setColor(Color.BLACK);
-        g2d.drawRect(this.coord_x, this.coord_y, this.largura, this.altura);
+        g2d.draw(this.getArea());
     }
 }
