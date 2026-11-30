@@ -55,6 +55,11 @@ public class GerenciadorSerras extends Gerenciador<Serra, SerraEnum> {
         this.jogador.morrer();
     }
 
+    /**
+     * Retorna a lista de serras gerenciadas no mapa.
+     *
+     * @return lista de instâncias de {@link Serra}
+     */
     public List<Serra> getListaEntidades() {
         return this.lista_entidades;
     }

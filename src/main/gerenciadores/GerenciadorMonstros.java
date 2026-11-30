@@ -13,8 +13,8 @@ import main.regras.Fome;
 import main.serras.Serra;
 
 /**
- * Gerenciador especializado nos monstros do jogo, coordenando fuga, movimentação,
- * consumo pelo jogador e reaparecimento (respawn).
+ * Gerenciador especializado nos monstros do jogo, coordenando fuga de ameaças,
+ * movimentação, consumo pelo jogador e reaparecimento (respawn).
  */
 public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
     private final Consumo consumo;
@@ -29,7 +29,8 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
      * @param mapa mapa onde os monstros se deslocam
      * @param consumo controlador de contagem de monstros consumidos
      * @param fome controlador de fome saciada ao consumir um monstro
-     * @throws IllegalArgumentException se {@code consumo} ou {@code fome} forem nulos
+     * @param lista_serras lista de serras ativas que representam ameaça aos monstros
+     * @throws IllegalArgumentException se {@code consumo}, {@code fome} ou {@code lista_serras} forem nulos
      */
     public GerenciadorMonstros(Gerador<Monstro, MonstroEnum> gerador, Jogador jogador, Mapa mapa, Consumo consumo, Fome fome, List<Serra> lista_serras) {
         super(gerador, jogador, mapa);
@@ -39,6 +40,9 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
         }
         if(fome == null) {
             throw new IllegalArgumentException("A instância de fome não pode ser nula");
+        }
+        if(lista_serras == null) {
+            throw new IllegalArgumentException("A lista de serras não pode ser nula");
         }
 
         this.consumo = consumo;
@@ -59,8 +63,8 @@ public class GerenciadorMonstros extends Gerenciador<Monstro, MonstroEnum> {
     }
 
     /**
-     * Atualiza o comportamento de fuga, movimentação e detecção de consumo
-     * para cada monstro vivo no mapa.
+     * Calcula a fuga em relação ao jogador e às serras, aplica o sentido consolidado,
+     * movimenta cada monstro vivo e verifica o consumo pelo jogador.
      */
     @Override
     protected void atualizar() {

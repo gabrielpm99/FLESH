@@ -136,6 +136,10 @@ public abstract class Monstro extends Entidade {
     }
 
 
+    /**
+     * Consolida as direções acumuladas por {@link #calcularDirecaoFuga(Entidade)} no tick atual,
+     * define o estado e o sentido de fuga evitando que o monstro fique parado e limpa os acumuladores.
+     */
     public void fugir() {
         this.esta_fugindo = existe_entidade_proxima;
 
@@ -149,20 +153,20 @@ public abstract class Monstro extends Entidade {
                 this.direcao_eixo_x = nova_direcao_eixo_x;
                 this.direcao_eixo_y = nova_direcao_eixo_y;
             }
-
-            this.soma_direcao_eixo_x = 0;
-            this.soma_direcao_eixo_y = 0;
-            this.existe_entidade_proxima = false;
         }
+
+        this.soma_direcao_eixo_x = 0;
+        this.soma_direcao_eixo_y = 0;
+        this.existe_entidade_proxima = false;
     }
 
 
     /**
-     * Avalia a proximidade de uma ou mais entidades e ajusta a direção do monstro
-     * para o sentido oposto resultante caso alguma delas esteja dentro do raio de fuga configurado.
+     * Avalia a distância real entre as bordas do monstro e de uma entidade ameaçadora,
+     * acumulando o sentido oposto nos eixos X e Y caso esteja dentro da distância de fuga.
      *
-     * @param entidades entidades a serem evitadas
-     * @throws IllegalArgumentException se o array de entidades ou algum de seus elementos for nulo
+     * @param entidade entidade ameaçadora a ser avaliada para fuga
+     * @throws IllegalArgumentException se {@code entidade} for nula
      */
     public void calcularDirecaoFuga(Entidade entidade) {
         if(entidade == null) {
@@ -190,7 +194,7 @@ public abstract class Monstro extends Entidade {
                 soma_direcao_eixo_y -= 1;
             } 
             else if(this.getCoordYCentro() > entidade.getCoordYCentro()) {
-                    soma_direcao_eixo_y += 1;
+                soma_direcao_eixo_y += 1;
             }
         }
     }
