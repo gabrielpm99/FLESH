@@ -51,7 +51,7 @@ Não há dependências externas. É possível compilar com GNU Make ou, no Windo
 
 ## Padrão Factory
 
-O jogo usa o padrão Factory para permitir a criação de novos elementos sem que o código saiba exatamente a nova classe implementada.
+O jogo usa o padrão Factory para permitir a criação de novos elementos sem que o código conheça exatamente a nova classe implementada.
 
 Por exemplo, `MapaFactory` e `JogadorFactory` são usadas por `Game` para criar o mapa e o jogador; `MonstroFactory` e `SerraFactory` são usadas pelos respectivos geradores. Depois da criação, o restante do jogo trabalha com os tipos abstratos `Mapa`, `Jogador`, `Monstro` e `Serra`, sem precisar conhecer as classes concretas.
 
