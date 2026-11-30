@@ -7,7 +7,7 @@ import main.mapas.Mapa;
 import main.mapas.MapaBasico;
 
 /**
- * Suíte de testes responsável por validar inicialização, movimentação ortogonal,
+ * Classe responsável por testar a inicialização, movimentação ortogonal,
  * normalização diagonal, bloqueio nas bordas e limpeza de movimento do {@link Jogador}.
  */
 public final class JogadorTest {

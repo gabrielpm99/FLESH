@@ -11,8 +11,8 @@ import main.regras.Fome;
 import main.regras.TempoSobrevivencia;
 
 /**
- * Suíte de testes responsável por validar as regras de {@link Fome}, {@link Consumo},
- * {@link TempoSobrevivencia} e a morte por inanição via {@link GerenciadorFome}.
+ * Classe responsável por testar as regras de {@link Fome}, {@link Consumo},
+ * {@link TempoSobrevivencia} e a morte por fome via {@link GerenciadorFome}.
  */
 public final class RegrasTest {
     /**

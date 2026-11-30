@@ -24,7 +24,7 @@ import main.serras.Serra;
 import main.serras.SerraPrimeira;
 
 /**
- * Suíte de testes responsável por validar que construtores e métodos críticos
+ * Classe responsável por testar se construtores e métodos do projeto
  * rejeitam argumentos nulos lançando {@link IllegalArgumentException}.
  */
 public final class ParametrosNulosTest {

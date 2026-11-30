@@ -9,7 +9,7 @@ import main.monstros.Monstro;
 import main.monstros.MonstroBasico;
 
 /**
- * Suíte de testes responsável por validar a detecção de colisão circular entre entidades
+ * Classe responsável por testar a detecção de colisão circular entre entidades
  * e a detecção de colisão retangular com os limites do mapa.
  */
 public final class ColisoesTest {

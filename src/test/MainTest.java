@@ -1,7 +1,7 @@
 package test;
 
 /**
- * Classe orquestradora responsável por executar todas as suítes de teste do projeto.
+ * Classe principal responsável por executar todos os testes do projeto.
  */
 public class MainTest {
     /**
