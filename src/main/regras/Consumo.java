@@ -5,9 +5,9 @@ package main.regras;
  * de progressão correspondente.
  */
 public class Consumo {
-    private static int ESTAGIO_1 = 15;
-    private static int ESTAGIO_2 = 30;
-    private static int ESTAGIO_3 = 45;
+    private static final int ESTAGIO_1 = 15;
+    private static final int ESTAGIO_2 = 30;
+    private static final int ESTAGIO_3 = 45;
 
 
     private int monstros_consumidos;
