@@ -5,8 +5,10 @@ import java.util.Random;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-import main.mapas.Mapa;
-
+/**
+ * Terceira variante de {@link Serra}, caracterizada por variar aleatoriamente
+ * sua velocidade entre limites mínimo e máximo quando colide com o mapa.
+ */
 public class SerraTerceira extends Serra {
     public static final int DIAMETRO_SERRA = 72;
     public static final int ALTURA_SERRA = DIAMETRO_SERRA;
@@ -16,32 +18,18 @@ public class SerraTerceira extends Serra {
 
 
     private final Random randomico_vel;
-    private int velocidade = VELOCIDADE_MIN_SERRA;
     
     public SerraTerceira() {
         super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_MIN_SERRA);
         this.randomico_vel = new Random();
     }
 
+    /**
+     * Sorteia uma nova velocidade quando a movimentação comum detecta uma colisão.
+     */
     @Override
-    public void movimentar(Mapa mapa) {
-        if(mapa == null) {
-            throw new IllegalArgumentException("A instância de mapa não pode ser nula");
-        }
-
-        this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_x *= -1;
-            sortearVelocidade();
-            this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        }
-
-        this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_y *= -1;
-            sortearVelocidade();
-            this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        }
+    protected void aoColidir() {
+        sortearVelocidade();
     }
 
     private void sortearVelocidade(){

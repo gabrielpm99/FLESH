@@ -1,7 +1,5 @@
 package main.serras;
 
-import main.mapas.Mapa;
-
 import java.awt.Color;
 import java.awt.Graphics2D;
 
@@ -15,25 +13,19 @@ public class SerraQuarta extends Serra {
         super(LARGURA_SERRA, ALTURA_SERRA, VELOCIDADE_SERRA);
     }
     
+    /**
+     * Sorteia um novo sentido no eixo perpendicular a cada colisão.
+     */
     @Override
-    public void movimentar(Mapa mapa) {
-        if(mapa == null) {
-            throw new IllegalArgumentException("A instância de mapa não pode ser nula");
-        }
+    protected void aoColidirEixoX() {
+        super.aoColidirEixoX();
+        sortearDirecaoEixoY();
+    }
 
-        this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_x *= -1;
-            sortearDirecaoEixoY();
-            this.coord_x += (this.velocidade * this.direcao_eixo_x);
-        }
-
-        this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        if(mapa.checarColisaoRetangulo(this)) {
-            this.direcao_eixo_y *= -1;
-            sortearDirecaoEixoX();
-            this.coord_y += (this.velocidade * this.direcao_eixo_y);
-        }
+    @Override
+    protected void aoColidirEixoY() {
+        super.aoColidirEixoY();
+        sortearDirecaoEixoX();
     }
 
     private void sortearDirecaoEixoX(){

@@ -2,12 +2,17 @@ package main.mapas;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
+import java.awt.Shape;
+import java.awt.geom.Rectangle2D;
 
 import interfaces.Colidivel;
 import interfaces.Desenhavel;
 import main.entidades.Entidade;
 
+/**
+ * Classe abstrata que representa a arena jogável, definindo sua geometria,
+ * centralização na janela, detecção de saída de borda e renderização.
+ */
 public abstract class Mapa implements Colidivel, Desenhavel {
     private final int largura;
     private final int altura;
@@ -29,6 +34,14 @@ public abstract class Mapa implements Colidivel, Desenhavel {
         this.coord_y = (altura_janela - this.altura) / 2;
     }
 
+    /**
+     * Verifica se a entidade está fora da área jogável definida por {@link #getArea()}.
+     *
+     * @param entidade entidade cuja posição e dimensões serão verificadas
+     * @return {@code true} se a entidade não estiver inteiramente dentro da área do mapa;
+     *         {@code false} caso contrário
+     * @throws IllegalArgumentException se {@code entidade} for nula
+     */
     @Override
     public boolean checarColisaoRetangulo(Entidade entidade) {
         if(entidade == null) {
@@ -39,9 +52,14 @@ public abstract class Mapa implements Colidivel, Desenhavel {
     }
 
 
+    /**
+     * Retorna a forma que delimita a área útil do mapa.
+     *
+     * @return forma geométrica representando a área jogável
+     */
     @Override
-    public Rectangle getArea() {
-        return new Rectangle(this.coord_x, this.coord_y, this.largura, this.altura);
+    public Shape getArea() {
+        return new Rectangle2D.Double(this.coord_x, this.coord_y, this.largura, this.altura);
     }
 
     public int getCoordX() {
@@ -61,9 +79,14 @@ public abstract class Mapa implements Colidivel, Desenhavel {
     }
 
 
+    /**
+     * Desenha a borda que delimita a arena do mapa.
+     *
+     * @param g2d contexto gráfico 2D utilizado para renderização
+     */
     @Override
     public void desenhar(Graphics2D g2d) {
         g2d.setColor(Color.BLACK);
-        g2d.drawRect(this.coord_x, this.coord_y, this.largura, this.altura);
+        g2d.draw(this.getArea());
     }
 }
