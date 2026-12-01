@@ -93,6 +93,12 @@ No PowerShell, execute o script abaixo a partir da raiz do repositório:
 | `./make.bat test` | Compila o projeto e executa os testes com as verificações ativadas. |
 | `./make.bat clean` | Remove a pasta `bin/` e o arquivo `FLESH.jar`. |
 
+### Gerar a documentação Javadoc
+
+```sh
+javadoc -encoding UTF-8 -charset UTF-8 -docencoding UTF-8 -d doc -sourcepath src src/Main.java -subpackages config:gui:input:interfaces:main:test
+```
+
 ## Controles
 
 | Ação | Teclas |
